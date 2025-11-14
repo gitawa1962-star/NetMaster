@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Net-Lab</title>
+<style>
+:root{
+  --primary:#6A1B9A; --accent:#9C27B0; --muted:#6b7280; --card-bg:#fff;
+  --page-bg:#f7f4fb; --shadow:0 10px 30px rgba(15,10,30,0.08);
+  --container:1100px; --radius:12px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%; font-family:'Segoe UI',Tahoma,Arial,sans-serif; background:var(--page-bg); color:#111; line-height:1.5;}
+a{text-decoration:none;color:inherit}
+.container{max-width:var(--container);margin:0 auto;padding:0 20px}
+
+/* NAVBAR */
+header.nav{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,var(--primary),var(--accent));box-shadow:var(--shadow);}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px}
+.brand{display:flex;align-items:center;gap:10px}
+.logo{width:52px;height:52px;background:rgba(255,255,255,0.12);display:flex;justify-content:center;align-items:center;color:#fff;font-weight:800;border-radius:10px;font-size:18px;}
+nav.links{display:flex;gap:14px}
+nav.links a{color:rgba(255,255,255,0.95);padding:8px 10px;border-radius:10px;font-weight:600;transition:.2s}
+nav.links a:hover{transform:translateY(-4px);background:rgba(255,255,255,0.06)}
+.btn{background:#fff;color:var(--primary);padding:9px 14px;border-radius:10px;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(106,27,154,0.12)}
+.btn.outline{background:transparent;border:1px solid rgba(255,255,255,0.12);color:#fff}
+.menu-toggle{display:none;background:transparent;border:0;color:#fff;font-size:24px;cursor:pointer}
+@media(max-width:900px){ nav.links{display:none} .menu-toggle{display:block} }
+
+/* HERO */
+.hero{background:linear-gradient(180deg,#2d0b3a 0%,var(--primary) 50%);color:#fff;padding:52px 0 60px}
+.hero-grid{display:grid;grid-template-columns:1fr 420px;gap:30px;align-items:center}
+.typed{color:#ffe082;font-weight:900;margin-left:8px}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:12px}
+.pill{background:rgba(255,255,255,0.12);padding:9px 14px;border-radius:999px;color:#fff;font-weight:800;transition:all .25s}
+.pill:hover{transform:translateY(-6px);box-shadow:0 12px 30px rgba(0,0,0,0.12)}
+.search-card{background:rgba(255,255,255,0.95);border-radius:10px;padding:8px;display:flex;align-items:center;max-width:680px;margin-top:18px;box-shadow:0 12px 30px rgba(15,10,30,0.06)}
+.search-card input{flex:1;padding:12px;border-radius:8px;border:0;outline:none;font-size:15px}
+.search-card button{background:var(--primary);color:#fff;border:0;padding:10px 16px;border-radius:8px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(0,0,0,0.12)}
+.hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03)); padding:18px;border-radius:16px;box-shadow:0 16px 40px rgba(0,0,0,0.18);text-align:center;transform:translateY(0);animation:float 6s ease-in-out infinite}
+.hero-card img{max-width:320px;border-radius:10px}
+
+/* CATEGORIES */
+.section{padding:38px 0}
+.section h3{font-size:20px;margin-bottom:16px;color:#2f0830}
+.cats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.cat-card{background:linear-gradient(180deg,var(--accent),var(--primary));color:#fff;padding:28px;border-radius:12px;text-align:center;box-shadow:var(--shadow);transition:transform .28s,box-shadow .28s}
+.cat-card:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:0 28px 60px rgba(106,27,154,0.22)}
+.cat-card b{display:block;margin-top:8px;font-size:18px}
+@media(max-width:1100px){.cats-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){.cats-grid{grid-template-columns:1fr}}
+
+/* COURSES GRID */
+.courses-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.course{background:var(--card-bg);border-radius:12px;overflow:hidden;box-shadow:0 14px 40px rgba(20,10,40,0.06);cursor:pointer;transition:transform .22s,box-shadow .22s;border-left:6px solid transparent}
+.course:hover{transform:translateY(-10px);box-shadow:0 30px 80px rgba(15,10,40,0.12);border-left-color:var(--primary)}
+.course .thumb{height:150px;background:#eee;display:block;transition:transform .5s}
+.course:hover .thumb{transform:scale(1.06)}
+.course .body{padding:14px}
+.course h4{font-size:16px;color:var(--primary);margin-bottom:8px}
+.course p{font-size:13px;color:var(--muted);margin-bottom:8px}
+
+/* NETWORK COMMANDS */
+/* ألوان لكل Mode */
+
+/* ألوان لكل Mode */
+.network-table .mode-user-exec { background-color: rgba(106,27,154,0.05); }
+.network-table .mode-privileged-exec { background-color: rgba(156,39,176,0.08); }
+.network-table .mode-global-config { background-color: rgba(255,152,0,0.08); }
+.network-table .mode-interface-config { background-color: rgba(0,150,136,0.08); }
+.network-table .mode-vlan-switchport { background-color: rgba(63,81,181,0.08); }
+
+/* تأثير عند المرور على الصف */
+.network-table tr:hover {
+  background-color: rgba(0,0,0,0.04);
+  transform: translateY(-2px);
+  transition: all .25s;
+}
+
+/* جدول responsive */
+.network-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.network-table th, .network-table td {
+  padding: 12px 10px;
+  text-align: right;
+  border-bottom: 1px solid #ddd;
+}
+@media(max-width:700px){
+  .network-table th, .network-table td{
+    padding:8px 6px;
+    font-size:14px;
+  }
+}
+
+/* FLOAT & ANIMATION */
+@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-12px)}100%{transform:translateY(0)}}
+
+/* CONTACT WHATSAPP */
+.contact-whatsapp{
+  display:inline-flex;align-items:center;gap:8px;padding:10px 14px;background:#25D366;color:#fff;border-radius:12px;box-shadow:0 6px 18px rgba(0,0,0,0.12);text-decoration:none;transition:all .3s;position:fixed;bottom:24px;right:24px;animation:float 3s ease-in-out infinite; z-index:999;
+}
+.contact-whatsapp img{width:36px;height:36px;}
+.contact-whatsapp span{opacity:0;transition:opacity .25s;margin-left:6px;}
+.contact-whatsapp:hover span{opacity:1;}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<header class="nav">
+  <div class="container nav-inner">
+    <div class="brand">
+      <div class="logo">TC</div>
+      <h1>courses</h1>
+    </div>
+    <nav class="links">
+      <a href="#home">الرئيسية</a>
+      <a href="#categories">الأقسام</a>
+      <a href="#courses">الدورات</a>
+      <a href="#network">شبكات</a>
+      <a href="#contact">تواصل</a>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button class="btn outline" id="btnLogin">دخول</button>
+      <button class="btn" id="btnSignup">حساب جديد</button>
+      <button class="menu-toggle" id="menuToggle">☰</button>
+    </div>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
+    <div>
+      <h2>تعلم مهارات جديدة <span class="typed" id="typed"></span></h2>
+      <p class="muted">منصة كورسات مجانية وشهادات معتمدة.</p>
+      <div class="cta-row">
+        <a class="pill" href="#categories">عرض الأقسام</a>
+        <a class="pill" href="#courses">الدورات</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-card">
+        <img src="https://via.placeholder.com/320x220.png?text=تعلم+اونلاين" alt="">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section" id="categories">
+  <div class="container">
+    <h3>أفضل الأقسام</h3>
+    <div class="cats-grid">
+      <a class="cat-card" href="https://teracourses.com/ar/categories/languages" target="_blank">لغات<b>14 دورة</b></a>
+      <a class="cat-card" href="https://teracourses.com/ar/categories/graphic-designs" target="_blank">تصميم الجرافيك<b>21 دورة</b></a>
+      <a class="cat-card" href="https://teracourses.com/ar/categories/cyber-security" target="_blank">أمن المعلومات<b>6 دورات</b></a>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="section" id="courses">
+  <div class="container">
+    <h3>الدورات</h3>
+    <div class="courses-grid" id="coursesGrid"></div>
+  </div>
+</section>
+
+<!-- NETWORK COMMANDS -->
+<section class="section" id="network">
+  <div class="container">
+    <h3>أوامر الشبكات</h3>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;min-width:1200px;">
+        <thead>
+          <tr style="background:#6A1B9A;color:#fff;text-align:center;">
+            <th>الوضع (Mode)</th>
+            <th>الأمر</th>
+            <th>الاختصار</th>
+            <th>الوصف</th>
+            <th>مثال / ملاحظة</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- User EXEC -->
+          <tr><td rowspan="4" style="text-align:center;">User EXEC</td><td>?</td><td>-</td><td>عرض جميع الأوامر المتاحة</td><td>Router&gt; ?</td></tr>
+          <tr><td>enable</td><td>en</td><td>الانتقال إلى Privileged EXEC</td><td>Router&gt; enable</td></tr>
+          <tr><td>disable</td><td>dis</td><td>العودة إلى User EXEC</td><td>Router# disable</td></tr>
+          <tr><td>exit</td><td>-</td><td>الخروج من الوضع الحالي</td><td>Router&gt; exit</td></tr>
+
+          <!-- Privileged EXEC -->
+          <tr><td rowspan="11" style="text-align:center;">Privileged EXEC</td><td>?</td><td>-</td><td>عرض جميع الأوامر المتاحة</td><td>Router# ?</td></tr>
+          <tr><td>show running-config</td><td>sh run</td><td>عرض الإعدادات الحالية</td><td>Router# sh run</td></tr>
+          <tr><td>show startup-config</td><td>sh start</td><td>عرض الإعدادات المحفوظة</td><td>Router# sh start</td></tr>
+          <tr><td>show ip interface brief</td><td>sh ip int br</td><td>عرض حالة الواجهات وعناوين IP</td><td>Router# sh ip int br</td></tr>
+          <tr><td>show version</td><td>sh ver</td><td>معلومات الجهاز وIOS</td><td>Router# sh ver</td></tr>
+          <tr><td>show vlan brief</td><td>sh vlan br</td><td>عرض VLANs على السويتش</td><td>Switch# sh vlan br</td></tr>
+          <tr><td>show mac address-table</td><td>sh mac</td><td>جدول MAC addresses لكل المنفذات</td><td>Switch# sh mac</td></tr>
+          <tr><td>ping [IP]</td><td>-</td><td>اختبار الاتصال</td><td>Router# ping 192.168.1.1</td></tr>
+          <tr><td>traceroute [IP]</td><td>tracert</td><td>تتبع مسار الحزم</td><td>Router# tracert 8.8.8.8</td></tr>
+          <tr><td>copy running-config startup-config</td><td>copy run start</td><td>حفظ الإعدادات الحالية</td><td>Router# copy run start</td></tr>
+          <tr><td>reload</td><td>-</td><td>إعادة تشغيل الجهاز</td><td>Router# reload</td></tr>
+
+          <!-- Global Configuration -->
+          <tr><td rowspan="9" style="text-align:center;">Global Configuration</td><td>configure terminal</td><td>conf t</td><td>الدخول لوضع التكوين</td><td>Router# conf t</td></tr>
+          <tr><td>hostname [name]</td><td>-</td><td>تغيير اسم الجهاز</td><td>Router(config)# hostname R1</td></tr>
+          <tr><td>enable secret [password]</td><td>-</td><td>وضع كلمة سر لوضع Privileged EXEC</td><td>Router(config)# enable secret cisco123</td></tr>
+          <tr><td>service password-encryption</td><td>-</td><td>تشفير كلمات المرور</td><td>Router(config)# service password-encryption</td></tr>
+          <tr><td>line console 0</td><td>-</td><td>تكوين الكونسول</td><td>Router(config)# line console 0</td></tr>
+          <tr><td>line vty 0 4</td><td>-</td><td>تكوين الاتصالات عن بعد</td><td>Router(config)# line vty 0 4</td></tr>
+          <tr><td>password [password]</td><td>-</td><td>تعيين كلمة سر للكونسول أو VTY</td><td>Router(config-line)# password cisco</td></tr>
+          <tr><td>login</td><td>-</td><td>تفعيل تسجيل الدخول لكلمة السر</td><td>Router(config-line)# login</td></tr>
+          <tr><td>exit</td><td>-</td><td>الخروج من أي وضع تكوين</td><td>Router(config)# exit</td></tr>
+
+          <!-- Interface Configuration -->
+          <tr><td rowspan="6" style="text-align:center;">Interface Configuration</td><td>interface [type/number]</td><td>int [type/number]</td><td>الدخول على واجهة محددة</td><td>Router(config)# int gig0/1</td></tr>
+          <tr><td>ip address [IP] [subnet]</td><td>ip add [IP] [mask]</td><td>تعيين IP للواجهة</td><td>Router(config-if)# ip add 192.168.1.1 255.255.255.0</td></tr>
+          <tr><td>no shutdown</td><td>no shut</td><td>تفعيل الواجهة</td><td>Router(config-if)# no shut</td></tr>
+          <tr><td>shutdown</td><td>shut</td><td>إيقاف الواجهة</td><td>Router(config-if)# shut</td></tr>
+          <tr><td>description [text]</td><td>desc [text]</td><td>إضافة وصف للواجهة</td><td>Router(config-if)# desc Link to Switch1</td></tr>
+          <tr><td>duplex [auto | full | half]</td><td>-</td><td>تعيين Duplex للواجهة</td><td>Router(config-if)# duplex auto</td></tr>
+
+          <!-- VLAN / Switchport -->
+          <tr><td rowspan="7" style="text-align:center;">VLAN / Switchport</td><td>vlan [id]</td><td>-</td><td>إنشاء VLAN</td><td>Switch(config)# vlan 10</td></tr>
+          <tr><td>name [name]</td><td>-</td><td>تسمية VLAN</td><td>Switch(config-vlan)# name Sales</td></tr>
+          <tr><td>interface vlan [id]</td><td>int vlan [id]</td><td>تكوين IP على VLAN</td><td>Switch(config)# int vlan 10</td></tr>
+          <tr><td>switchport mode access</td><td>-</td><td>تحويل المنفذ لـ Access</td><td>Switch(config-if)# switchport mode access</td></tr>
+          <tr><td>switchport access vlan [id]</td><td>-</td><td>تعيين VLAN للـ Access port</td><td>Switch(config-if)# switchport access vlan 10</td></tr>
+          <tr><td>switchport mode trunk</td><td>-</td><td>تحويل المنفذ لـ Trunk</td><td>Switch(config-if)# switchport mode trunk</td></tr>
+          <tr><td>switchport trunk allowed vlan [vlan-list]</td><td>-</td><td>السماح VLANs معينة على Trunk</td><td>Switch(config-if)# switchport trunk allowed vlan 10,20</td></tr>
+
+          <!-- Routing -->
+          <tr><td rowspan="4" style="text-align:center;">Routing</td><td>ip route [dest] [mask] [next-hop]</td><td>-</td><td>إضافة Static Route</td><td>Router(config)# ip route 192.168.2.0 255.255.255.0 192.168.1.2</td></tr>
+          <tr><td>router ospf [process-id]</td><td>-</td><td>تفعيل OSPF</td><td>Router(config)# router ospf 1</td></tr>
+          <tr><td>network [network] [wildcard-mask] area [area-id]</td><td>-</td><td>تحديد الشبكات لـ OSPF</td><td>Router(config-router)# network 192.168.1.0 0.0.0.255 area 0</td></tr>
+          <tr><td>router rip</td><td>-</td><td>تفعيل RIP</td><td>Router(config)# router rip</td></tr>
+
+          <!-- Access Lists / Security -->
+          <tr><td rowspan="3" style="text-align:center;">ACL / Security</td><td>access-list [num] [permit | deny] [protocol] [source] [wildcard]</td><td>-</td><td>إنشاء ACL</td><td>Router(config)# access-list 10 permit ip 192.168.1.0 0.0.0.255 any</td></tr>
+          <tr><td>ip access-group [num] in | out</td><td>-</td><td>تطبيق ACL على واجهة</td><td>Router(config-if)# ip access-group 10 in</td></tr>
+          <tr><td>show access-lists</td><td>sh access-lists</td><td>عرض ACLs</td><td>Router# sh access-lists</td></tr>
+
+          <!-- DHCP -->
+          <tr><td rowspan="4" style="text-align:center;">DHCP</td><td>ip dhcp pool [name]</td><td>-</td><td>إنشاء Pool DHCP</td><td>Router(config)# ip dhcp pool LAN</td></tr>
+          <tr><td>network [network] [mask]</td><td>-</td><td>تحديد الشبكة للـ DHCP</td><td>Router(dhcp-config)# network 192.168.1.0 255.255.255.0</td></tr>
+          <tr><td>default-router [IP]</td><td>-</td><td>تعيين Gateway للعملاء</td><td>Router(dhcp-config)# default-router 192.168.1.1</td></tr>
+          <tr><td>lease [days hours minutes]</td><td>-</td><td>تحديد مدة الإيجار</td><td>Router(dhcp-config)# lease 7</td></tr>
+
+          <!-- NAT -->
+          <tr><td rowspan="3" style="text-align:center;">NAT</td><td>ip nat inside</td><td>-</td><td>تعيين الواجهة الداخلية</td><td>Router(config-if)# ip nat inside</td></tr>
+          <tr><td>ip nat outside</td><td>-</td><td>تعيين الواجهة الخارجية</td><td>Router(config-if)# ip nat outside</td></tr>
+          <tr><td>ip nat inside source list [ACL] interface [interface] overload</td><td>-</td><td>تفعيل NAT Overload</td><td>Router(config)# ip nat inside source list 1 interface gig0/1 overload</td></tr>
+
+          <!-- Debug / Troubleshooting -->
+          <tr><td rowspan="3" style="text-align:center;">Debug / Troubleshooting</td><td>debug ip routing</td><td>-</td><td>عرض الرسائل أثناء التوجيه</td><td>Router# debug ip routing</td></tr>
+          <tr><td>undebug all</td><td>u all</td><td>إيقاف كل debug</td><td>Router# undebug all</td></tr>
+          <tr><td>show logging</td><td>sh log</td><td>عرض سجلات الجهاز</td><td>Router# sh log</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <h3>تواصل مع المطور</h3>
+  </div>
+</section>
+
+<!-- WhatsApp floating -->
+ 
+
+
+<a class="contact-whatsapp" href="https://wa.me/201009288971" target="_blank">
+  <img src="phone.png" alt="واتساب">
+
+  
+   <span>تواصل مع المطور</span>
+
+</a>
+
+<script>
+/* Typed effect */
+const typedEl = document.getElementById('typed');
+const words = ['مجانية','معتمدة','اونلاين'];
+let wi=0,ci=0,forward=true;
+(function t(){
+  const w=words[wi];
+  if(forward){ci++;if(ci>w.length){forward=false;setTimeout(t,700);return}}
+  else{ci--;if(ci<0){forward=true;wi=(wi+1)%words.length}}
+  typedEl.textContent=w.substring(0,ci);
+  setTimeout(t,forward?100:40);
+})();
+
+/* Courses */
+const COURSES=[
+  {title:"اللغة الإنجليزية",desc:"تعلم أساسيات الإنجليزية",url:"https://teracourses.com/ar/categories/languages"},
+  {title:"تصميم الجرافيك",desc:"تعلم مبادئ التصميم الجرافيكي",url:"https://teracourses.com/ar/categories/graphic-designs"},
+  {title:"الأمن السيبراني",desc:"مقدمة في الأمن السيبراني",url:"https://teracourses.com/ar/categories/cyber-security"}
+];
+const coursesGrid=document.getElementById('coursesGrid');
+COURSES.forEach(c=>{
+  const node=document.createElement('div');
+  node.className='course';
+  node.innerHTML=`<div class="thumb" style="background:#ddd;height:150px;text-align:center;line-height:150px">${c.title}</div>
+                  <div class="body"><h4>${c.title}</h4><p>${c.desc}</p><a class="pill" href="${c.url}" target="_blank">اذهب</a></div>`;
+  coursesGrid.appendChild(node);
+});
+
+/* Network commands */
+const NETWORK=[
+  {title:"عرض الاي بي",cmd:"ipconfig /all"},
+  {title:"عرض مسار الشبكة",cmd:"tracert google.com"},
+  {title:"Ping",cmd:"ping 8.8.8.8"},
+  {title:"Router config",cmd:"enable -> configure terminal"},
+  {title:"Switch VLAN",cmd:"vlan 10 -> name Sales"}
+];
+const NETWORK_COMMANDS = [
+  {mode:"User EXEC",cmd:"?",shortcut:"-",desc:"عرض جميع الأوامر المتاحة",example:"Router> ?"},
+  {mode:"Privileged EXEC",cmd:"show running-config",shortcut:"sh run",desc:"عرض الإعدادات الحالية",example:"Router# sh run"},
+  {mode:"Global Config",cmd:"configure terminal",shortcut:"conf t",desc:"الدخول لوضع التكوين",example:"Router# conf t"},
+  {mode:"Interface Config",cmd:"interface gig0/1",shortcut:"int gig0/1",desc:"الدخول على واجهة محددة",example:"Router(config)# int gig0/1"},
+  {mode:"VLAN / Switchport",cmd:"vlan 10",shortcut:"-",desc:"إنشاء VLAN",example:"Switch(config)# vlan 10"}
+];
+
+// ربط الجدول
+const networkBody = document.getElementById('networkBody');
+
+// إنشاء صفوف تلقائيًا
+document.addEventListener('DOMContentLoaded', () => {
+  const networkBody = document.getElementById('networkBody');
+
+  const NETWORK_COMMANDS = [
+    {mode:"User EXEC", cmd:"ipconfig /all"},
+    {mode:"Ping", cmd:"ping 8.8.8.8"},
+    {mode:"Router config", cmd:"enable -> configure terminal"},
+    {mode:"Switch VLAN", cmd:"vlan 10 -> name Sales"}
+  ];
+
+  NETWORK_COMMANDS.forEach(n => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${n.mode}</td><td>${n.cmd}</td>`;
+    networkBody.appendChild(tr);
+  });
+});
+
+</script>
+
+</body>
+</html>
